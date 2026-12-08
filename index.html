@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email Team Mission</title>
+<meta name="claude:search" content="A team game for children to practise writing a polite email step by step. Players take turns choosing the address, subject, greeting, message, ending and attachment, then send. Bright blue practice mail screen with points and stars.">
+<style>
+:root{--bg:#0b2a6b;--card:#123a8c;--ink:#fff;--gold:#ffd83d;--ok:#39d353;--no:#ff6b6b}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:16px}
+h1,h2{color:var(--gold);margin:.3em 0;text-align:center}
+.card{background:var(--card);border:2px solid #4fd1ff;border-radius:18px;padding:18px;margin:14px 0}
+button,input{font:inherit;border-radius:12px;padding:12px 16px;border:2px solid #4fd1ff}
+button{display:block;width:100%;margin:10px 0;background:#fff;color:#0b2a6b;font-weight:700;cursor:pointer;text-align:left}
+button.big{background:var(--gold);border-color:var(--gold);text-align:center}
+button.ok{background:var(--ok)}button.no{background:var(--no)}
+input{box-sizing:border-box;width:100%;margin:6px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap');
+:root{--ink:#4a1260;--gold:#c2187a;--card:#ffffffea;--ok:#8ef0b5;--no:#ffb3b3}
+body{min-height:100vh;color:var(--ink);font-family:'Baloo 2',system-ui,sans-serif;background:linear-gradient(135deg,#ff9ad5,#c9a7ff,#8fe3ff,#ffd6a5,#ff9ad5) 0 0/400% 400%;animation:flow 18s ease infinite}
+@keyframes flow{50%{background-position:100% 100%}}
+h1{font-size:clamp(30px,7vw,52px);color:#fff;text-shadow:0 3px 0 #d6338a,0 8px 24px #7b2ff7aa}
+h2{color:var(--gold)}
+.card{border:4px solid #fff;border-radius:28px;box-shadow:0 14px 34px #7b2ff745;animation:pop .45s cubic-bezier(.2,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+button,input{border:3px solid #e3b8ff;border-radius:999px}
+button{color:var(--ink);box-shadow:0 5px 0 #d9a6f5;transition:transform .15s}
+button:enabled:hover{transform:translateY(-3px) scale(1.02)}
+button:nth-of-type(3n+1){background:#ffe3f3}button:nth-of-type(3n+2){background:#efe5ff}button:nth-of-type(3n){background:#e0f7ff}
+button.big{background:linear-gradient(90deg,#ff3d9a,#8b3dff);color:#fff;border-color:#fff;box-shadow:0 6px 18px #8b3dff88;font-size:22px}
+button.ok{background:var(--ok)}button.no{background:var(--no)}
+.who{background:linear-gradient(90deg,#ffe66d,#ffb3de)!important;color:var(--ink)!important;border-radius:999px!important}
+.bar{background:#fff;border-radius:999px;padding:6px 16px;margin-bottom:8px}
+progress{appearance:none;-webkit-appearance:none;border:0;border-radius:99px;overflow:hidden;background:#fff}progress::-webkit-progress-bar{background:#fff}progress::-webkit-progress-value{background:linear-gradient(90deg,#ff3d9a,#8b3dff)}progress::-moz-progress-bar{background:#ff3d9a}
+.mail{border:4px dashed #ff8cc8;border-radius:22px!important;color:var(--ink)!important;box-shadow:0 10px 24px #7b2ff730}
+.fx{position:fixed;top:-40px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){body,.card{animation:none!important}.fx{display:none}}
+</style>
+<main>
+<h1>💌 Email Team Mission ✨</h1>
+
+<style>.bar{display:flex;justify-content:space-between;font-weight:700}progress{width:100%;height:16px;accent-color:#ffd83d}
+.mail{background:#fff;color:#14213d;border-radius:14px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.who{background:var(--gold);color:#0b2a6b;border-radius:12px;padding:8px;text-align:center;font-weight:700}</style>
+<section id="game" aria-live="polite">
+<div class="card">
+<h2>🦄 Girl Squad, work as a team! 🌈</h2>
+<p>1. Write your names.<br>2. Take turns. Talk together, then one player taps.<br>3. Build the email and send it.</p>
+<input id="n1" placeholder="Player 1 name" maxlength="20">
+<input id="n2" placeholder="Player 2 name" maxlength="20">
+<input id="n3" placeholder="Player 3 name (optional)" maxlength="20">
+<input id="n4" placeholder="Player 4 name (optional)" maxlength="20">
+<button class="big" id="start">Start ▶</button>
+</div>
+</section>
+
+<script>
+const $=s=>document.querySelector(s), game=$('#game');
+// each step: role, question, field, choices (first one is correct), tip
+const common=[
+ ['Closer','Say thank you','end',['Thank you,','bye','ok whatever'],'Golden rule: be polite.'],
+];
+const M=[
+{title:'Mission 1: Send your homework',file:true,steps:[
+ ['Address Finder','Who gets the email?','to',['teacher@school.com','teacher.school.com','teacher@'],'An address needs a name, @ and a web address.'],
+ ['Subject Maker','Pick the best subject','subject',['Science Homework','(leave it empty)','HELLOOOO!!!'],'Never leave the subject blank.'],
+ ['Greeter','How do you start?','hello',['Hello Teacher,','yo','hey u'],'Start with a polite greeting.'],
+ ['Writer','Pick the best message','body',['Please find my homework attached.','here is my homewrk i did it fast','TAKE MY HOMEWORK.'],'Use correct spelling and kind words.'],
+ ...common]},
+{title:'Mission 2: Ask for the photos',file:false,steps:[
+ ['Address Finder','Send it to your friend Sam','to',['sam@school.com','sam school com','@sam'],'Check where the @ goes.'],
+ ['Subject Maker','Pick the best subject','subject',['Photos','(leave it empty)','NOW!!!'],'A short, clear subject is best.'],
+ ['Greeter','How do you start?','hello',['Hi Sam,','oi','give me'],'Be friendly.'],
+ ['Writer','Fix this: "gimme the photos now u promised"','body',['Could you please send the photos when you have a chance?','send photos NOW','where r my pics??'],'Ask, do not order. Say please.'],
+ ...common]},
+{title:'Mission 3: Ask your teacher for help',file:false,steps:[
+ ['Address Finder','Who gets the email?','to',['teacher@school.com','teacher@@school.com','teacher'],'Use only one @.'],
+ ['Subject Maker','Pick the best subject','subject',['Help with Math Question','stuff','(leave it empty)'],'The subject tells what the email is about.'],
+ ['Greeter','How do you start?','hello',['Dear Teacher,','sup','HEY!'],'Be respectful.'],
+ ['Writer','Pick the best message','body',['Could you please help me with question 3?','i dont get it. fix it','math is boring help'],'Say clearly what you need.'],
+ ...common]}
+];
+let team=[],m=0,s=0,score=0,turn=0,mail={},missed=false,max=0;
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
+const player=()=>team[turn%team.length];
+
+function party(n){
+ const icons=['💖','✨','🌸','🦋','⭐','🎀','🌈'];
+ for(let i=0;i<n;i++){
+  const e=el('span',icons[i%icons.length],'fx');
+  e.style.left=Math.random()*95+'vw';e.style.fontSize=18+Math.random()*22+'px';
+  e.style.animationDuration=1.5+Math.random()*2+'s';
+  e.onanimationend=()=>e.remove();document.body.append(e);
+ }
+}
+function screen(role,question){
+ game.innerHTML='';
+ const top=el('div','','bar');top.append(el('span',M[m].title),el('span','⭐ '+score));
+ const p=document.createElement('progress');p.max=M[m].steps.length+2;p.value=s;
+ const c=el('div','','card');
+ c.append(el('div',player()+"'s turn: "+role,'who'),el('h2',question));
+ game.append(top,p,c,el('div',preview(),'mail'));
+ return c;
+}
+function preview(){
+ return 'To: '+(mail.to||'___')+'\nSubject: '+(mail.subject||'___')+(mail.file?'\n📎 homework.docx':'')+
+  '\n\n'+(mail.hello||'___')+'\n'+(mail.body||'___')+'\n\n'+(mail.end||'___')+'\n'+(mail.name||'');
+}
+// shared question: right answer gives 10 points on first try, 5 after a mistake
+function ask(role,q,choices,right,tip,done){
+ const c=screen(role,q);missed=false;max+=10;
+ const note=el('p','');
+ [...choices].sort(()=>Math.random()-.5).forEach(text=>{
+  const b=el('button',text);
+  b.onclick=()=>{
+   if(text!==right){missed=true;b.className='no';b.disabled=true;note.textContent='❌ Try again. '+tip;return}
+   party(14);score+=missed?5:10;b.className='ok';
+   c.querySelectorAll('button').forEach(x=>x.disabled=true);
+   note.textContent='✅ Great teamwork! '+tip;
+   const next=el('button','Next ▶','big');
+   next.onclick=()=>{done();s++;turn++;step()};
+   c.append(next);
+  };
+  c.append(b);
+ });
+ c.append(note);
+}
+function step(){
+ const st=M[m].steps, n=st.length;
+ if(s<n){const [role,q,field,ch,tip]=st[s];return ask(role,'Step '+(s+1)+': '+q,ch,ch[0],tip,()=>mail[field]=ch[0])}
+ if(s===n)return ask('File Helper','Step '+(n+1)+': Do we need to attach a file?',
+   ['📎 Yes, attach the file','No file needed'],M[m].file?'📎 Yes, attach the file':'No file needed',
+   'The paperclip attaches a file.',()=>{mail.file=M[m].file;mail.name=team.join(' and ')});
+ if(s===n+1){
+  const c=screen('Checker','Last step: Read it aloud together, then send');
+  const b=el('button','Send ✈️','big');b.onclick=finishMission;c.append(b);
+ }
+}
+function finishMission(){
+ party(70);
+ game.innerHTML='';
+ const c=el('div','','card'), last=m===M.length-1;
+ if(!last){
+  c.append(el('h2','✈️ Practice email sent!'),el('div',preview(),'mail'));
+  const b=el('button','Next mission ▶','big');b.onclick=()=>{m++;begin()};c.append(b);
+ }else{
+  const r=score/max, stars=r>=.9?3:r>=.7?2:1;
+  c.append(el('h2','🏆 Mission Accomplished!'),el('h2','⭐'.repeat(stars)),
+   el('p',team.join(', ')+': you scored '+score+' out of '+max+'.'),
+   el('p','3 Golden Rules: 1. Always use a subject. 2. Check your spelling. 3. Be polite.'));
+  const b=el('button','Play again 🔁','big');b.onclick=()=>{m=0;score=0;max=0;turn=0;begin()};c.append(b);
+ }
+ game.append(c);
+}
+function begin(){s=0;mail={};step()}
+$('#start').onclick=()=>{
+ team=[1,2,3,4].map(i=>$('#n'+i).value.trim()).filter(Boolean);
+ if(!team.length)team=['Player 1','Player 2'];
+ begin();
+};
+</script>
+</main>
+</body>
+</html>
